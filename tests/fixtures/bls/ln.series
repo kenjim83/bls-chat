@@ -1,0 +1,8 @@
+series_id	lfst_code	periodicity_code	series_title	ages_code	education_code	race_code	sexs_code	seasonal	footnote_codes	begin_year	begin_period	end_year	end_period
+LNS14000000	40	M	(Seas) Unemployment Rate	00	00	00	0	S		2019	M01	2021	M12
+LNU04000000	40	M	(Unadj) Unemployment Rate	00	00	00	0	U		2019	M01	2021	M12
+LNS14000002	40	M	(Seas) Unemployment Rate - Women	00	00	00	2	S		2019	M01	2021	M12
+LNS14000006	40	M	(Seas) Unemployment Rate - Black or African American	00	00	03	0	S		2019	M01	2021	M12
+LNS11300000	13	M	(Seas) Labor Force Participation Rate	00	00	00	0	S		2019	M01	2021	M12
+LNU04000000Q	40	Q	(Unadj) Unemployment Rate	00	00	00	0	U		2019	Q01	2021	Q04
+LNU04027689A	40	A	(Unadj) Unemployment Rate - Bachelor's degree and higher, 25 yrs. & over	33	40	00	0	U		2019	A01	2021	A01
