@@ -7,8 +7,6 @@ export const MODELS = [
   { id: "deepseek/deepseek-v4.1-flash-1017", label: "DeepSeek V4.1 Flash" },
   { id: "tencent/hy4-flash", label: "Hy4 Flash" },
   { id: "z-ai/glm-5.3-flash", label: "GLM 5.3 Flash" },
-  { id: "openai/gpt-6-luna", label: "GPT-6 Luna" },
-  { id: "anthropic/claude-opus-5.5", label: "Claude Opus 5.5" },
 ] as const;
 
 export type ModelId = (typeof MODELS)[number]["id"];

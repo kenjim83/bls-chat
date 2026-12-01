@@ -53,7 +53,7 @@ afterwards. The running app picks up the new `bls.db` automatically.
 - **UI.** `useChat` streams the conversation; everything else (conversation list, search,
   rename/delete, model list) goes through Axios + TanStack Query. Tool calls collapse into a single
   "Used N data lookups" line, and `show_chart` results render as charts.
-- **Models.** Five curated OpenRouter models in `src/lib/models.ts` (all support tool calling).
+- **Models.** Three curated OpenRouter models in `src/lib/models.ts` (all support tool calling).
   Titles use `TITLE_MODEL` with minimal reasoning effort.
 
 ## Layout
