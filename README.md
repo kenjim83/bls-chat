@@ -1,5 +1,7 @@
 # BLS Labor Data Chat
 
+[DEMO APP](https://bls-chat.fly.dev/)
+
 A local, single-user chat app whose agent answers questions about U.S. labor force statistics
 from the BLS Current Population Survey (`LN` database: employment, unemployment, participation,
 by age, sex, race, education, occupation, industry and more).
