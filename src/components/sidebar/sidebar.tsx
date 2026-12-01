@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { useConversations, useSearch } from "@/lib/queries/conversations";
 import { cn } from "@/lib/utils";
 import { ConversationItem } from "./conversation-item";
@@ -71,6 +72,9 @@ export function Sidebar() {
           </TooltipTrigger>
           <TooltipContent side="right">New chat (⌘⇧O)</TooltipContent>
         </Tooltip>
+        <div className="mt-auto">
+          <ThemeToggle side="right" />
+        </div>
       </aside>
     );
   }
@@ -81,9 +85,12 @@ export function Sidebar() {
         <Link href="/" className="truncate text-sm font-semibold">
           BLS Labor Data Chat
         </Link>
-        <Button variant="ghost" size="icon" aria-label="Collapse sidebar" onClick={() => setCollapsed(true)}>
-          <PanelLeftCloseIcon />
-        </Button>
+        <div className="flex items-center">
+          <ThemeToggle />
+          <Button variant="ghost" size="icon" aria-label="Collapse sidebar" onClick={() => setCollapsed(true)}>
+            <PanelLeftCloseIcon />
+          </Button>
+        </div>
       </div>
       <div className="space-y-2 px-3">
         <Button className="w-full justify-start gap-2" variant="outline" nativeButton={false} render={<Link href="/" />}>
