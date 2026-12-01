@@ -41,13 +41,13 @@ afterwards. The running app picks up the new `bls.db` automatically.
 ## Deploy (Fly.io)
 
 `fly.toml` and the `Dockerfile` run the app on one machine with a 3 GB volume at `/data` holding
-both SQLite files. Setting `BASIC_AUTH_PASSWORD` enables HTTP Basic Auth on every route except
-`/api/v1/health` (`src/proxy.ts`). Secrets are set on Fly, never committed:
+both SQLite files. The app has no login: anyone with the URL can chat (on your OpenRouter key) and
+read every conversation. Secrets are set on Fly, never committed:
 
 ```bash
 fly apps create <app-name>
 fly volumes create bls_data --region sjc --size 3
-fly secrets set OPENROUTER_API_KEY=... BLS_CONTACT_EMAIL=... BASIC_AUTH_PASSWORD=...
+fly secrets set OPENROUTER_API_KEY=... BLS_CONTACT_EMAIL=...
 fly deploy --ha=false
 fly ssh console -C "npm run bls:import"   # first time, and after each monthly BLS release
 ```

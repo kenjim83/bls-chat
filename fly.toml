@@ -1,4 +1,4 @@
-# Fly.io config. Secrets (OPENROUTER_API_KEY, BLS_CONTACT_EMAIL, BASIC_AUTH_PASSWORD)
+# Fly.io config. Secrets (OPENROUTER_API_KEY, BLS_CONTACT_EMAIL)
 # are set with `fly secrets set` and never stored in this file.
 app = "bls-chat"
 primary_region = "sjc"
