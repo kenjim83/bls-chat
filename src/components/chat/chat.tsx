@@ -78,8 +78,12 @@ export function Chat({
       ) : (
         <Conversation className="min-h-0 flex-1">
           <ConversationContent className="mx-auto w-full max-w-3xl px-4">
-            {messages.map((m) => (
-              <MessageView key={m.id} message={m} />
+            {messages.map((m, i) => (
+              <MessageView
+                key={m.id}
+                message={m}
+                streaming={status === "streaming" && i === messages.length - 1}
+              />
             ))}
             {status === "submitted" && (
               <Message from="assistant">
@@ -121,7 +125,25 @@ export function Chat({
   );
 }
 
-function MessageView({ message }: { message: ChatMessage }) {
+/**
+ * While a reply is still streaming, what (if anything) to show as "working" at its end.
+ * Returns null when something visible is already moving: text being typed out, or a tool
+ * call in progress (ToolGroup shows its own spinner). Covers the silent gaps: after tool
+ * results come back and before the model's next words or tool call arrive.
+ */
+export function pendingLabel(message: ChatMessage): string | null {
+  const last = message.parts.findLast((p) => p.type !== "step-start" && !p.type.startsWith("data-"));
+  if (!last) return "Thinking…";
+  if (last.type === "text") return last.state === "streaming" && last.text.trim() ? null : "Thinking…";
+  if (last.type === "reasoning") return "Thinking…";
+  if (isToolUIPart(last)) {
+    const running = last.state === "input-streaming" || last.state === "input-available";
+    return running ? null : "Analyzing the data…";
+  }
+  return "Thinking…";
+}
+
+function MessageView({ message, streaming = false }: { message: ChatMessage; streaming?: boolean }) {
   if (message.role === "user") {
     return (
       <Message from="user">
@@ -131,6 +153,7 @@ function MessageView({ message }: { message: ChatMessage }) {
       </Message>
     );
   }
+  const pending = streaming ? pendingLabel(message) : null;
   // Group runs of consecutive tool calls into one compact line; charts render inline.
   const blocks: ({ kind: "text"; text: string } | { kind: "tools"; parts: ToolUIPart[] } | { kind: "chart"; data: SeriesChartData })[] = [];
   for (const part of message.parts) {
@@ -157,6 +180,11 @@ function MessageView({ message }: { message: ChatMessage }) {
           ) : (
             <SeriesChart key={i} data={b.data} />
           ),
+        )}
+        {pending && (
+          <div role="status" aria-live="polite" className="py-1 text-sm">
+            <Shimmer>{pending}</Shimmer>
+          </div>
         )}
       </MessageContent>
     </Message>
