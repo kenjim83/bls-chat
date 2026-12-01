@@ -38,6 +38,23 @@ contact email. It is sent only to download.bls.gov.
 The BLS data refreshes monthly with the Employment Situation release; re-run `npm run bls:import`
 afterwards. The running app picks up the new `bls.db` automatically.
 
+## Deploy (Fly.io)
+
+`fly.toml` and the `Dockerfile` run the app on one machine with a 3 GB volume at `/data` holding
+both SQLite files. Setting `BASIC_AUTH_PASSWORD` enables HTTP Basic Auth on every route except
+`/api/v1/health` (`src/proxy.ts`). Secrets are set on Fly, never committed:
+
+```bash
+fly apps create <app-name>
+fly volumes create bls_data --region sjc --size 3
+fly secrets set OPENROUTER_API_KEY=... BLS_CONTACT_EMAIL=... BASIC_AUTH_PASSWORD=...
+fly deploy --ha=false
+fly ssh console -C "npm run bls:import"   # first time, and after each monthly BLS release
+```
+
+Keep the app at a single machine (SQLite on one volume). Use a separate OpenRouter key with a
+credit limit for the deployment.
+
 ## How it works
 
 - **Data.** `scripts/bls-import.ts` streams the tab-separated BLS files into `data/bls.db`

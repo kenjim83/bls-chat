@@ -1,5 +1,5 @@
 import Database from "better-sqlite3";
-import { existsSync, renameSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { ASPECT_FILE, DATA_FILE, MAPPING_FILES, SERIES_FILE } from "../files";
 import { parseValue, readHeader, readTsv } from "./tsv";
@@ -31,13 +31,18 @@ export async function buildBlsDb(opts: BuildOptions): Promise<BuildSummary> {
   const started = Date.now();
   const tmpPath = `${opts.outPath}.tmp`;
   for (const p of [tmpPath, `${tmpPath}-wal`, `${tmpPath}-shm`]) rmSync(p, { force: true });
+  if (process.env.SQLITE_TMPDIR) mkdirSync(process.env.SQLITE_TMPDIR, { recursive: true });
 
   const db = new Database(tmpPath);
   try {
     db.pragma("journal_mode = OFF");
     db.pragma("synchronous = OFF");
-    db.pragma("cache_size = -512000"); // ~512 MB
-    db.pragma("temp_store = MEMORY");
+    // Page cache for the build; lower BLS_IMPORT_CACHE_MB on small machines. With a small
+    // cache, temp data (index sorts, VACUUM's copy of the whole db) goes to disk instead of
+    // RAM; point SQLITE_TMPDIR at a volume with space for about one extra copy of bls.db.
+    const cacheMb = Number(process.env.BLS_IMPORT_CACHE_MB ?? 512);
+    db.pragma(`cache_size = -${cacheMb * 1000}`);
+    db.pragma(`temp_store = ${cacheMb >= 512 ? "MEMORY" : "FILE"}`);
 
     const dimensions = await importDimensions(db, opts.rawDir, log);
     const { series, dimColumns } = await importSeries(db, opts.rawDir, log);

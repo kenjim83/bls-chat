@@ -1,0 +1,24 @@
+# Secrets and local state never go into the image.
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Build output and dependencies are recreated inside the image.
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# Not needed at runtime.
+.git/
+.claude/
+tests/
+test-results/
+playwright-report/
+docs/
+*.md
+!README.md

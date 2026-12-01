@@ -24,6 +24,6 @@ export const env = createEnv({
     LOG_LEVEL: process.env.LOG_LEVEL,
   },
   emptyStringAsUndefined: true,
-  // Unit tests exercise server modules without a real .env.
-  skipValidation: process.env.VITEST === "true",
+  // Unit tests and `next build` (Docker) run without secrets; the server validates at runtime.
+  skipValidation: process.env.VITEST === "true" || !!process.env.SKIP_ENV_VALIDATION,
 });
